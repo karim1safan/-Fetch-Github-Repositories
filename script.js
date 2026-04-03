@@ -1,45 +1,40 @@
-document.querySelector(".get-button").onclick = function () {
-  const input = document.querySelector("input");
-  const username = input.value.trim();
-  const showData = document.querySelector(".show-data");
+import { validationEmptyUsername } from "./ValidateEmptyUsername.js";
+import { renderLoading } from "./RenderLoading.js";
+import { renderError } from "./RenderError.js";
+import { fetchRepos } from "./FetchRepos.js";
+import { renderRepos } from "./renderRepos.js";
 
-  if (username === "") {
-    showData.innerHTML = `<span class="error">Please enter a username</span>`;
-    return;
+import { saveDate } from "./saveData.js";
+import { loadData } from "./loadData.js";
+
+const btn = document.querySelector(".get-button");
+const input = document.querySelector("input");
+
+// Load saved data on page load
+window.addEventListener("DOMContentLoaded", () => {
+  const { repos, username } = loadData();
+  if (repos && username) {
+    input.value = username;
+    renderRepos(repos);
   }
+});
 
-  showData.innerHTML = "Loading...";
+btn.addEventListener("click", async () => {
+  const username = input.value.trim();
 
-  fetch(`https://api.github.com/users/${username}/repos`)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("User not found");
-      }
-      return response.json();
-    })
-    .then((repos) => {
-      if (repos.length === 0) {
-        showData.innerHTML = `<span class="error">No public repositories found</span>`;
-        return;
-      }
+  if (!validationEmptyUsername(username)) return;
 
-      showData.innerHTML = ""; // Clear previous data
+  try {
+    renderLoading();
 
-      repos.forEach((repo) => {
-        showData.innerHTML += `
-          <div class="repo-box">
-            <div class="repo-content">
-              <div class="repo-name">${repo.name}</div>
-              <div class="repo-actions">
-                <a href="${repo.html_url}" target="_blank">Visit</a>
-                <span>⭐ ${repo.stargazers_count}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    })
-    .catch((error) => {
-      showData.innerHTML = `<span class="error">${error.message}</span>`;
-    });
-};
+    const repos = await fetchRepos(username);
+
+    saveDate(username, repos);
+
+    renderRepos(repos);
+  } catch (error) {
+    renderError(error.message);
+  }
+});
+
+

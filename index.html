@@ -1,21 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fetch Github Repositories</title>
-    <link rel="stylesheet" href="style.css">
+    <meta
+      name="description"
+      content="Discover and explore GitHub repositories instantly. Enter any username to view their public repos with star counts, languages, and preview links. Fast, responsive, and beautiful."
+    />
+
+    <link rel="shortcut icon" href="/assets/github.svg" type="image/x-icon">
+    <title>GitHub Explorer - Discover Repositories Instantly</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css" />
+    
   </head>
   <body>
+
+    <!-- Main Container -->
     <div class="repos-container">
+      <header class="app-header">
+        <h1>GitHub Explorer</h1>
+        <p>Discover public repositories instantly.</p>
+      </header>
+
       <div class="get-repos">
-        <input type="text" placeholder="GitHub Username">
-        <span class="get-button">Get Repos</span>
+        <input
+          type="text"
+          placeholder="Enter GitHub Username..."
+          title="GitHub Username"
+        />
+        <button class="get-button">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Search
+        </button>
       </div>
+
       <div class="show-data">
-        <span>No Data To Show</span>
-      </div>
+        <div class="empty-state">
+
+          <!-- 
+            All repos will imported here using js 
+          -->
+
+          <i class="fa-solid fa-trash-can"></i>
+          <p>No Data To Show</p>
+        </div>
+      </div>  
     </div>
-    <script src="script.js"></script>
+
+    <script src="script.js" type="module"></script>
   </body>
 </html>

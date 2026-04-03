@@ -1,4 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+:root {
+  --bg-color: #0f172a;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #8b5cf6;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --success: #10b981;
+  --danger: #ef4444;
+  --star-color: #fbbf24;
+}
 
 * {
   padding: 0;
@@ -7,130 +21,317 @@
 }
 
 body {
-  font-family: "League Spartan", sans-serif;
+  font-family: "Outfit", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
 }
 
 .repos-container {
   max-width: 800px;
   width: 100%;
-  background-color: #F6F6F6;
   margin: auto;
+  position: relative;
+  z-index: 10;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  padding: 40px;
+  overflow: hidden;
 }
 
-.repos-container .get-repos {
-  padding: 20px;
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff, var(--text-muted));
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.app-header p {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.get-repos {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.get-repos input {
+  flex: 1;
+  padding: 16px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  color: var(--text-main);
+  font-size: 16px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.get-repos input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.get-repos input:focus {
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.get-button {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 28px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  background-color: #eee;
+  gap: 8px;
 }
 
-.repos-container .get-repos input {
-  width: 100%;
-  padding: 15px 20px;
-  border: none;
-  font-size: 20px;
-  height: 54px;
+.get-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
 }
 
-.repos-container .get-repos input:focus {
-  border: none;
-  outline: 2px solid #F44336;
+.get-button:active {
+  transform: translateY(0);
 }
 
-.repos-container .get-repos .get-button {
-  background-color: #F44336;
-  color: #fff;
-  line-height: 54px;
+.show-data {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-muted);
   text-align: center;
-  width: 140px;
-  cursor: pointer;
-  font-size: 18px;
-  font-weight: bold;
-  margin-left: 10px;
+  gap: 12px;
+  opacity: 0.7;
 }
 
-.repos-container .show-data {
-  background-color: #E0E0E0;
+.repo-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
   padding: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideUp 0.4s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
 }
 
-.repos-container .show-data .repo-box {
-  background-color: #fff;
-  padding: 15px;
-  margin-bottom: 10px;
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.repos-container .show-data .repo-content {
+/* icons */
+.fa-trash-can {
+  font-size: 3rem;
+}
+
+/* end icons */
+
+
+.repo-box:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.repo-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 16px;
 }
 
 .repo-name {
-  font-weight: bold;
+  font-weight: 600;
   font-size: 18px;
+  color: var(--text-main);
   flex: 1;
-  min-width: 150px;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.repo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.repo-info .repo-language {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.language-badge {
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
 }
 
 .repo-actions {
   display: flex;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.repos-container .show-data .repo-box a,
-.repos-container .show-data .repo-box span {
-  float: right;
-  margin-left: 4px;
-  padding: 4px;
-  border-radius: 4px;
-  color: white;
-  width: 85px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  display: flex;
-  justify-content: center;
+  gap: 12px;
   align-items: center;
 }
 
-.repos-container .show-data .repo-box a {
+.repo-actions a,
+.repo-actions span.stars {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
   text-decoration: none;
-  background-color: #E91E63;
 }
-.repos-container .show-data .repo-box a:hover {
-  background-color: #d41d5a;
+
+.repo-actions a {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
-.repos-container .show-data .repo-box span {
-  background-color: #009688;
-  cursor: pointer;
+
+.repo-actions a:hover {
+  background: var(--text-main);
+  color: var(--bg-color);
 }
-.repos-container .show-data .repo-box span:hover {
-  background-color: #018f81;
+
+.repo-actions .preview-link {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.repo-actions .preview-link:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(16, 185, 129, 0.2));
+  color: #fff;
+  border-color: var(--success);
+}
+
+.repo-actions span.stars {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--star-color);
+  border: 1px solid rgba(251, 191, 36, 0.2);
 }
 
 .error {
-  color: rgb(221, 8, 8);
-  font-weight: bold;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 600px) {
+  .glass-panel {
+    padding: 24px;
+  }
+
+  .get-repos {
+    flex-direction: column;
+  }
+
+  .get-button {
+    padding: 16px;
+    justify-content: center;
+  }
+
   .repo-content {
     flex-direction: column;
     align-items: flex-start;
   }
 
   .repo-actions {
-    flex-direction: column;
     width: 100%;
+    margin-top: 8px;
   }
 
   .repo-actions a,
-  .repo-actions span {
-    width: 100%;
+  .repo-actions span.stars {
+    flex: 1;
+    justify-content: center;
   }
 }
+
